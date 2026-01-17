@@ -10,6 +10,7 @@ import (
 	"github.com/priyanshu334/netflix-api/internal/common/config"
 	"github.com/priyanshu334/netflix-api/internal/common/db"
 	"github.com/priyanshu334/netflix-api/internal/common/logger"
+	"github.com/priyanshu334/netflix-api/internal/common/metrics"
 	"github.com/priyanshu334/netflix-api/internal/common/middleware"
 	"github.com/priyanshu334/netflix-api/internal/watch"
 )
@@ -43,6 +44,9 @@ func main() {
 
 	app.Use(middleware.RequestID())
 	app.Use(middleware.Recovery())
+	metrics.Init()
+	app.Use(metrics.Middleware())
+
 	api := app.Group("/api")
 	api.Post("/auth/register", authHandler.Register)
 	api.Post("/auth/login", authHandler.Login)
